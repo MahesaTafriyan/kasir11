@@ -1,0 +1,195 @@
+Cashier Web Application for Gabin Sales (Mobile-First Design)
+Project Description
+Create a mobile-first cashier web application for selling Gabin snacks with various flavors, priced at Rp 2,000 each, using PHP as the backend programming language.
+
+Product Specifications:
+Product: Gabin
+
+Price per item: Rp 2,000
+
+Flavor variants:
+
+Chocolate (ID: 001)
+
+Original (ID: 002)
+
+Pandan (ID: 003)
+
+Fermented Cassava (ID: 004)
+
+Purple Yam (ID: 005)
+
+Required Features:
+1. Database Structure:
+Create MySQL database named kasir_gabin
+
+Table produk with columns: id, nama, rasa, harga, stok, gambar
+
+Table transaksi with columns: id_transaksi, tanggal, nama_pembeli, total, metode_bayar, status
+
+Table detail_transaksi with columns: id, id_transaksi, id_produk, jumlah, subtotal
+
+Table admin with columns: id, username, password
+
+2. Frontend (HTML/CSS/JavaScript):
+Mobile-friendly display with mobile viewport
+
+Product menu displaying all gabin variants from the database
+
+Interactive shopping cart system with JavaScript
+
+Checkout form with validation
+
+3. Backend (PHP):
+Admin login system with PHP sessions
+
+CRUD (Create, Read, Update, Delete) for product management
+
+Transaction processing and database storage
+
+Daily/monthly transaction reports
+
+Simple API for AJAX operations
+
+4. Main Features:
+A. For Buyers:
+Home page displaying gabin products
+
+Interactive shopping cart
+
+Checkout with buyer data input
+
+Payment confirmation
+
+Transaction history based on session
+
+B. For Admin:
+Admin login with username/password
+
+Admin dashboard with statistics:
+
+Today's total revenue
+
+Best-selling products
+
+Number of transactions today
+
+Product management (add, edit, delete, update stock)
+
+Transaction management (view, cancel)
+
+Export transaction data to CSV (optional)
+
+Technical Requirements:
+1. Architecture:
+Simple MVC folder structure
+
+Database connection with PDO MySQL
+
+Session management for admin and cart
+
+2. Security:
+Input sanitization with filter_var() and htmlspecialchars()
+
+Prepared statements for database queries
+
+Password hashing with password_hash()
+
+CSRF protection for forms
+
+3. UI/UX Design:
+Color theme: Brown/cream (matching gabin) with pandan green/purple accents
+
+Mobile-readable fonts (Poppins, Roboto, or sans-serif)
+
+Large buttons for easy clicking (min. 44×44px)
+
+Loading indicator for async operations
+
+4. Additional Features:
+Product search
+
+Filter by flavor
+
+Low stock notification (< 10 items)
+
+QR Code for payment (if QRIS integration)
+
+Simple receipt printing
+
+Expected File Structure:
+text
+/kasir-gabin/
+│
+├── index.php (main page)
+├── login.php
+├── config/
+│   └── database.php
+├── controllers/
+│   ├── AuthController.php
+│   ├── ProductController.php
+│   └── TransactionController.php
+├── models/
+│   ├── Product.php
+│   ├── Transaction.php
+│   └── User.php
+├── views/
+│   ├── frontend/
+│   │   ├── home.php
+│   │   ├── cart.php
+│   │   └── checkout.php
+│   └── admin/
+│       ├── dashboard.php
+│       ├── products.php
+│       └── transactions.php
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── app.js
+│   └── images/
+│       └── products/
+├── api/ (for AJAX endpoints)
+│   ├── cart.php
+│   └── products.php
+└── sql/
+    └── database.sql (database installation file)
+Installation Instructions:
+Import database from sql/database.sql file
+
+Configure database connection in config/database.php
+
+Default admin: username=admin, password=admin123 (must be changed after first login)
+
+Upload product images to assets/images/products/ folder
+
+Notes:
+Application must run on localhost with XAMPP/WAMP
+
+Priority on loading speed on mobile networks
+
+Automatic daily database backup (optional)
+
+Log errors to file (do not display in production)
+
+Additional Information for Developers:
+All variant prices are the same: Rp 2,000
+
+Initial stock for each product can be set to 100
+
+For product images, use placeholders or color symbols:
+
+Chocolate: brown image
+
+Original: cream/white image
+
+Pandan: green image
+
+Tape: yellow image
+
+Purple Yam: purple image
+
+Transactions are mostly cash, but prepare for digital payments
+
+Focus on fast transactions and minimal clicks
+
